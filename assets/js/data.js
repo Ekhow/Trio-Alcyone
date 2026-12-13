@@ -64,7 +64,7 @@ window.SITE = {
 
   // Vidéos du groupe. Collez l’adresse YouTube dans "url". Laissez "" tant qu’elle n’est pas prête.
   videos: [
-    { titre: "Vidéo du trio 1", url: "" },
+    { titre: "Vidéo du trio 1", url: "https://youtu.be/bEbiBZBA9ok" },
     { titre: "Vidéo du trio 2", url: "" },
     { titre: "Vidéo du trio 3", url: "" }
   ],

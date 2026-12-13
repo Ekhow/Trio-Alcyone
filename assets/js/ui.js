@@ -48,15 +48,20 @@
     ).join('');
   }
 
+  // Catalogue en liste compacte, regroupée par style
+  function ligne([c, t, a]) {
+    return `<li><a class="row" target="_blank" rel="noopener noreferrer"
+        href="https://www.youtube.com/results?search_query=${encodeURIComponent((t + ' ' + a).trim())}">
+        <span class="t">${t}</span><span class="a">${a}</span><span class="play">Écouter →</span></a></li>`;
+  }
+
   function renderCatalogue(filtre) {
-    $('#catalogue').innerHTML = SITE.morceaux
-      .filter(m => filtre === 'tous' || m[0] === filtre)
-      .map(([c, t, a]) => `
-        <a class="card song" target="_blank" rel="noopener noreferrer"
-           href="https://www.youtube.com/results?search_query=${encodeURIComponent((t + ' ' + a).trim())}">
-          <div><p class="label">${SITE.categories[c]}</p><h3>${t}</h3><small>${a}</small></div>
-          <span class="play">Écouter sur YouTube →</span>
-        </a>`).join('');
+    const cats = Object.keys(SITE.categories).filter(c => filtre === 'tous' || c === filtre);
+    $('#catalogue').innerHTML = cats.map(c => `
+      <section class="cat-bloc">
+        <h4 class="cat-titre">${SITE.categories[c]}</h4>
+        <ul class="liste">${SITE.morceaux.filter(m => m[0] === c).map(ligne).join('')}</ul>
+      </section>`).join('');
   }
 
   // Filtres du catalogue
@@ -86,6 +91,18 @@
     const closer = e.target.closest('[data-close]');
     if (closer) closer.closest('dialog').close();
   });
+
+  // Menu mobile : ouverture et fermeture de la liste des rubriques
+  const menuBtn = $('.menu-btn');
+  const nav = $('.nav');
+  menuBtn.addEventListener('click', () => {
+    const ouvert = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', ouvert);
+  });
+  $$('.links [data-link], .links .btn').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
 
   // Clic sur le fond d'une fenêtre : fermeture
   $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));

@@ -16,7 +16,8 @@
 <header class="site-header">
   <nav class="nav" aria-label="Navigation principale">
     <a class="brand" href="#accueil">Alcyone</a>
-    <div class="links">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="liens">Menu <span aria-hidden="true">↓</span></button>
+    <div class="links" id="liens">
       <a href="#accueil" data-link>Accueil</a>
       <a href="#membres" data-link>Membres</a>
       <a href="#repertoire" data-link>Répertoire</a>
@@ -71,7 +72,7 @@
       <button class="tab" type="button" data-cat="film" aria-pressed="false">Musiques de film</button>
       <button class="tab" type="button" data-cat="monde" aria-pressed="false">Musiques du monde</button>
     </div>
-    <div class="grid" id="catalogue"></div>
+    <div id="catalogue"></div>
   </section>
 
   <!-- FORMULES : tarifs et questions fréquentes -->
