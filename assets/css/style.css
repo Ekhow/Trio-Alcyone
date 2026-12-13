@@ -365,6 +365,12 @@ dialog { border-radius: 32px; }
   }
   .tabs::-webkit-scrollbar { display: none; }
   .tab { flex: none; }
+
+  /* Accueil mobile : la photo entière passe au-dessus du titre, pour voir les trois musiciens */
+  .hero { min-height: 0; padding: 22px 22px 70px; }
+  .hero-photo { position: relative; inset: auto; height: auto; margin-bottom: 30px; transform: none !important; }
+  .hero-photo .photo-frame { height: auto; aspect-ratio: 4 / 3; border-radius: 22px; }
+  .hero-photo::after { background: linear-gradient(rgba(30, 40, 66, .05), rgba(30, 40, 66, .35)); border-radius: 22px; }
   .cat-titre { margin-top: 34px; font-size: 1.5rem; }
   .row { padding: 18px 2px; }
   .row .t { font-size: 1.2rem; }
