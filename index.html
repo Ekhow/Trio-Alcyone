@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trio Alcyone</title>
+<meta name="claude:search" content="Site du Trio Alcyone, trio à cordes parisien : présentation, biographies dépliables, formules duo et trio avec tarifs, répertoire de morceaux classés par style, formulaire de demande de devis fictif. Thème bleu nuit et doré.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Karla:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div class="glow" id="glow" aria-hidden="true"></div>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Navigation principale">
+    <a class="brand" href="#accueil">Alcyone</a>
+    <div class="links">
+      <a href="#accueil" data-link>Accueil</a>
+      <a href="#membres" data-link>Membres</a>
+      <a href="#repertoire" data-link>Répertoire</a>
+      <a href="#formules" data-link>Formules</a>
+      <button class="btn" type="button" data-open="contact">Nous contacter</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ACCUEIL : présentation et photo de groupe -->
+  <section class="view" id="accueil" data-view>
+    <div class="hero">
+      <div class="hero-photo" aria-hidden="true">
+        <div class="photo-frame">
+          <span>Photo du groupe à ajouter</span>
+          <img src="assets/img/groupe.jpg" alt="" onerror="this.remove()">
+        </div>
+      </div>
+      <p class="sub">Trio à cordes, Paris et régions</p>
+      <h1>Trio Alcyone</h1>
+      <p class="lead">Fondé en 2000, ce trio réunit trois artistes portés par une passion commune pour la musique de chambre et le répertoire orchestral. Animés par le désir de croiser leurs sensibilités, ils donnent vie à un ensemble singulier composé d’Irma Barbutsa (violon), Claire Rousset (alto) et Christophe Jeannin (violoncelle).</p>
+      <p class="lead">Se produisant à Paris comme en région, l’ensemble propose un répertoire éclectique, du baroque au classique et au romantique, tout en s’ouvrant à d’autres univers : musique de film, tango, ragtime, pop, jazz, musiques traditionnelles, du monde et contemporaines.</p>
+      <div class="rule"></div>
+      <p class="signature">Avec Alcyone, offrez à vos événements une signature musicale élégante, originale et sur mesure.</p>
+      <div class="ctas">
+        <a class="btn" href="#membres">Découvrir les membres</a>
+        <a class="btn ghost" href="#formules">Voir les formules</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBRES : contenu généré par ui.js à partir de data.js -->
+  <section class="view" id="membres" data-view>
+    <h2 class="title">Les membres</h2>
+    <p class="intro">Trois parcours, un même goût pour la musique de chambre. Ouvrez une biographie pour lire la suite.</p>
+    <div class="grid" id="membres-grid"></div>
+  </section>
+
+  <!-- RÉPERTOIRE : 3 emplacements vidéo en haut, puis catalogue filtrable -->
+  <section class="view" id="repertoire" data-view>
+    <h2 class="title">Répertoire</h2>
+    <p class="intro">Les vidéos du trio, puis un catalogue par style. Chaque morceau ouvre une recherche sur YouTube.</p>
+    <h3 class="sec">Vidéos du trio</h3>
+    <div class="grid" id="videos-grid"></div>
+    <h3 class="sec">Catalogue</h3>
+    <div class="tabs" role="group" aria-label="Filtrer par style">
+      <button class="tab" type="button" data-cat="tous" aria-pressed="true">Tout</button>
+      <button class="tab" type="button" data-cat="classique" aria-pressed="false">Classique</button>
+      <button class="tab" type="button" data-cat="actuelles" aria-pressed="false">Musiques actuelles</button>
+      <button class="tab" type="button" data-cat="film" aria-pressed="false">Musiques de film</button>
+      <button class="tab" type="button" data-cat="monde" aria-pressed="false">Musiques du monde</button>
+    </div>
+    <div class="grid" id="catalogue"></div>
+  </section>
+
+  <!-- FORMULES : tarifs et questions fréquentes -->
+  <section class="view" id="formules" data-view>
+    <h2 class="title">Formules</h2>
+    <p class="intro">Deux formules pour vos événements. Les prix sont donnés à partir de, selon le programme et le lieu.</p>
+    <div class="grid" id="formules-list"></div>
+    <h3 class="sec faq-title">Questions fréquentes</h3>
+    <div class="faq" id="faq-list"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">Trio Alcyone, brouillon de site</footer>
+
+<!-- DEMANDE DE DEVIS : formulaire simple, fictif -->
+<dialog id="contact-dlg" aria-labelledby="contact-titre">
+  <h3 id="contact-titre">Demande de devis</h3>
+  <p class="note">Formulaire fictif : aucune demande n’est envoyée pour le moment.</p>
+  <form id="contact-form">
+    <div class="fields">
+      <div>
+        <label for="c-formule">Formule</label>
+        <select id="c-formule" name="formule">
+          <option value="">Je ne sais pas encore</option>
+          <option value="duo">Duo classique, à partir de 650 €</option>
+          <option value="trio">Trio classique, à partir de 900 €</option>
+        </select>
+      </div>
+      <div>
+        <label for="c-type">Type d’événement</label>
+        <select id="c-type" name="type">
+          <option>Mariage</option>
+          <option>Cérémonie</option>
+          <option>Cocktail ou événement privé</option>
+          <option>Concert</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div>
+        <label for="c-date">Date souhaitée</label>
+        <input id="c-date" name="date" type="date">
+      </div>
+      <div>
+        <label for="c-tel">Téléphone (facultatif)</label>
+        <input id="c-tel" name="tel" type="tel">
+      </div>
+      <div>
+        <label for="c-nom">Nom ou structure</label>
+        <input id="c-nom" name="nom" required>
+      </div>
+      <div>
+        <label for="c-mail">Adresse e-mail</label>
+        <input id="c-mail" name="mail" type="email" required>
+      </div>
+      <div class="full">
+        <label for="c-msg">Votre message</label>
+        <textarea id="c-msg" name="msg" rows="3"></textarea>
+      </div>
+    </div>
+    <div class="dlg-actions">
+      <p class="status" id="contact-status" role="status"></p>
+      <div class="btns">
+        <button class="btn ghost" type="button" data-close>Annuler</button>
+        <button class="btn" type="submit">Envoyer la demande</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/ui.js"></script>
+</body>
+</html>
