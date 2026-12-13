@@ -41,11 +41,27 @@
     $('#faq-list').innerHTML = SITE.faq.map((f, i) => acc('faq-' + i, f.q, `<p>${f.r}</p>`)).join('');
   }
 
+  // Identifiant YouTube extrait de l'adresse (youtu.be/ID ou youtube.com/watch?v=ID)
+  function idYoutube(url) {
+    const m = url.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  // Lecteur intégré dans la carte ; sans adresse, l'emplacement reste en attente
   function renderVideos() {
-    $('#videos-grid').innerHTML = SITE.videos.map(v => v.url
-      ? `<a class="card vid" href="${v.url}" target="_blank" rel="noopener noreferrer"><p class="label">Vidéo</p><h3>${v.titre}</h3><span class="play">Regarder sur YouTube →</span></a>`
-      : `<div class="card vid empty"><p class="label">Emplacement vidéo</p><p>Vidéo à venir</p></div>`
-    ).join('');
+    $('#videos-grid').innerHTML = SITE.videos.map(v => {
+      const id = v.url ? idYoutube(v.url) : null;
+      if (id) return `
+        <article class="card vid">
+          <p class="label">Vidéo</p>
+          <h3>${v.titre}</h3>
+          <div class="player">
+            <iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${v.titre}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+        </article>`;
+      return `<div class="card vid empty"><p class="label">Emplacement vidéo</p><p>Vidéo à venir</p></div>`;
+    }).join('');
   }
 
   // Catalogue en liste compacte, regroupée par style
