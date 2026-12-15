@@ -67,7 +67,11 @@
       const r = await fetch(SITE.api + '/news');
       if (!r.ok) throw new Error('indisponible');
       const liste = await r.json();
-      zone.innerHTML = liste.length ? liste.map(a => `
+      if (!liste.length) {
+        zone.innerHTML = '<p class="vide">Aucune actualité pour le moment.</p>';
+        return;
+      }
+      const cartes = liste.map(a => `
         <article class="carte-actu">
           ${a.photo ? `<img class="actu-photo" src="${esc(a.photo)}" alt="" loading="lazy">` : ''}
           <div class="actu-corps">
@@ -75,7 +79,18 @@
             <h3>${esc(a.titre)}</h3>
             <p class="actu-texte">${esc(a.texte).replace(/\n/g, '<br>')}</p>
           </div>
-        </article>`).join('') : '<p class="vide">Aucune actualité pour le moment.</p>';
+        </article>`).join('');
+      zone.innerHTML = `
+        <div class="actu-slider">
+          <button type="button" class="actu-fleche actu-prev" aria-label="Actualités précédentes">‹</button>
+          <div class="actu-piste">${cartes}</div>
+          <button type="button" class="actu-fleche actu-next" aria-label="Actualités suivantes">›</button>
+        </div>`;
+      // Flèches : on fait défiler d'une carte à la fois
+      const piste = zone.querySelector('.actu-piste');
+      const pas = () => (piste.querySelector('.carte-actu')?.offsetWidth || 240) + 18;
+      zone.querySelector('.actu-prev').addEventListener('click', () => piste.scrollBy({ left: -pas(), behavior: reduit ? 'auto' : 'smooth' }));
+      zone.querySelector('.actu-next').addEventListener('click', () => piste.scrollBy({ left: pas(), behavior: reduit ? 'auto' : 'smooth' }));
     } catch (err) {
       zone.innerHTML = '<p class="vide">Les actualités ne sont pas disponibles pour le moment.</p>';
     }
