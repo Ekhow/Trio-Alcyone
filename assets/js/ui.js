@@ -68,11 +68,13 @@
       if (!r.ok) throw new Error('indisponible');
       const liste = await r.json();
       zone.innerHTML = liste.length ? liste.map(a => `
-        <article class="card actu">
-          <p class="label">${esc(EVENEMENTS[a.categorie] || 'Actualité')}</p>
-          <h3>${esc(a.titre)}</h3>
-          <p class="date-actu">${esc(dateLongue(a.date))}</p>
-          <p class="resume">${esc(a.texte).replace(/\n/g, '<br>')}</p>
+        <article class="carte-actu">
+          ${a.photo ? `<img class="actu-photo" src="${esc(a.photo)}" alt="" loading="lazy">` : ''}
+          <div class="actu-corps">
+            <p class="label">${esc(EVENEMENTS[a.categorie] || 'Actualité')} · ${esc(dateLongue(a.date))}</p>
+            <h3>${esc(a.titre)}</h3>
+            <p class="actu-texte">${esc(a.texte).replace(/\n/g, '<br>')}</p>
+          </div>
         </article>`).join('') : '<p class="vide">Aucune actualité pour le moment.</p>';
     } catch (err) {
       zone.innerHTML = '<p class="vide">Les actualités ne sont pas disponibles pour le moment.</p>';
@@ -106,7 +108,7 @@
   function ligne([c, t, a]) {
     return `<li><a class="row" target="_blank" rel="noopener noreferrer"
         href="https://www.youtube.com/results?search_query=${encodeURIComponent((t + ' ' + a).trim())}">
-        <span class="t">${t}</span><span class="a">${a}</span><span class="play">Écouter →</span></a></li>`;
+        <span class="t">${t}</span><span class="a">${a}</span></a></li>`;
   }
 
   function renderCatalogue(filtre) {

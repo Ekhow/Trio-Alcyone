@@ -384,7 +384,12 @@ dialog { border-radius: 32px; }
   .row .t { font-size: 1.2rem; }
 }
 
-/* Actualités */
-.actu h3 { font-size: 1.6rem; }
-.date-actu { color: var(--gold); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; }
+/* Actualités : cartes compactes, photo en haut */
+.grille-actu { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 240px)); justify-content: center; gap: 18px; }
+.carte-actu { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.actu-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.actu-corps { padding: 14px 16px 16px; }
+.carte-actu .label { font-size: .68rem; margin: 0 0 6px; letter-spacing: .12em; }
+.carte-actu h3 { font-size: 1.15rem; line-height: 1.25; margin: 0 0 8px; }
+.actu-texte { font-size: .85rem; color: var(--muted); margin: 0; white-space: pre-line; }
 .vide { color: var(--muted); text-align: center; grid-column: 1 / -1; padding: 30px 0; }
