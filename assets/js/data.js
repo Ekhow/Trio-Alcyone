@@ -1,6 +1,9 @@
 /* Catalogue des contenus du site Trio Alcyone.
    Modifiez ce fichier pour changer textes, tarifs, vidéos et morceaux. */
 window.SITE = {
+  // Adresse de l'API : même serveur que le site sur le VPS
+  api: "/api",
+
 
   membres: [
     {

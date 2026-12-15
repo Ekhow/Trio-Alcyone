@@ -1,8 +1,12 @@
-/* Interface : rendu des sections, accordéons, filtres, fenêtres, navigation, effets. */
+/* Interface : rendu des sections, accordéons, filtres, fenêtres, navigation, effets, actualités et envoi du formulaire. */
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EVENEMENTS = { mariage: 'Mariage', ceremonie: 'Cérémonie', cocktail: 'Cocktail', concert: 'Concert', autre: 'Autre' };
+
+  // Protège l'affichage des textes venant de l'API
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   // Accordéon réutilisable (biographies, détails de formules, FAQ)
   function acc(id, titre, html) {
@@ -25,20 +29,54 @@
       </article>`).join('');
   }
 
-  function renderFormules() {
-    $('#formules-list').innerHTML = SITE.formules.map(f => `
+  // Formules : celles de data.js par défaut, remplacées par celles de l'API si elle répond
+  function renderFormules(liste = SITE.formules) {
+    $('#formules-list').innerHTML = liste.map(f => `
       <article class="card formule">
-        <p class="label">${f.musiciens}</p>
-        <h3>${f.nom}</h3>
-        <p class="price"><small>${f.prixLabel}</small> ${f.prix}</p>
-        <p class="ideal">${f.usages}</p>
-        ${acc('f-' + f.id, 'Détails de la formule', `<ul>${f.details.map(d => `<li>${d}</li>`).join('')}</ul>`)}
-        <button class="btn" type="button" data-open="contact" data-formule="${f.id}">Demander un devis</button>
+        <p class="label">${esc(f.musiciens)}</p>
+        <h3>${esc(f.nom)}</h3>
+        <p class="price"><small>${esc(f.prixLabel)}</small> ${esc(f.prix)}</p>
+        <p class="ideal">${esc(f.usages)}</p>
+        ${acc('f-' + f.id, 'Détails de la formule', `<ul>${(f.details || []).map(d => `<li>${esc(d)}</li>`).join('')}</ul>`)}
+        <button class="btn" type="button" data-open="contact" data-formule="${esc(f.id)}">Demander un devis</button>
       </article>`).join('');
+  }
+
+  async function chargerFormulesApi() {
+    try {
+      const r = await fetch(SITE.api + '/formules');
+      if (r.ok) renderFormules(await r.json());
+    } catch (err) {
+      // Pas de réseau : on garde les formules de data.js
+    }
   }
 
   function renderFaq() {
     $('#faq-list').innerHTML = SITE.faq.map((f, i) => acc('faq-' + i, f.q, `<p>${f.r}</p>`)).join('');
+  }
+
+  // Actualités publiées depuis le dashboard
+  function dateLongue(iso) {
+    const d = new Date(iso + 'T00:00:00');
+    return isNaN(d) ? iso : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  async function renderActualites() {
+    const zone = $('#actualites-list');
+    try {
+      const r = await fetch(SITE.api + '/news');
+      if (!r.ok) throw new Error('indisponible');
+      const liste = await r.json();
+      zone.innerHTML = liste.length ? liste.map(a => `
+        <article class="card actu">
+          <p class="label">${esc(EVENEMENTS[a.categorie] || 'Actualité')}</p>
+          <h3>${esc(a.titre)}</h3>
+          <p class="date-actu">${esc(dateLongue(a.date))}</p>
+          <p class="resume">${esc(a.texte).replace(/\n/g, '<br>')}</p>
+        </article>`).join('') : '<p class="vide">Aucune actualité pour le moment.</p>';
+    } catch (err) {
+      zone.innerHTML = '<p class="vide">Les actualités ne sont pas disponibles pour le moment.</p>';
+    }
   }
 
   // Identifiant YouTube extrait de l'adresse (youtu.be/ID ou youtube.com/watch?v=ID)
@@ -123,15 +161,36 @@
   // Clic sur le fond d'une fenêtre : fermeture
   $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 
-  // Formulaire fictif
-  // Affiche un message de démonstration après l'animation
-  function afficherToast() {
+  // Message affiché en bas de l'écran
+  function afficherToast(message) {
     const t = document.createElement('p');
     t.className = 'toast';
     t.setAttribute('role', 'status');
-    t.textContent = 'Démonstration : aucune demande n’a été envoyée.';
+    t.textContent = message;
     document.body.appendChild(t);
-    setTimeout(() => t.remove(), 3800);
+    setTimeout(() => t.remove(), 4200);
+  }
+
+  // Envoi de la demande à l'API : renvoie un message d'erreur, ou null si tout s'est bien passé
+  async function envoyerDemande(form) {
+    const f = new FormData(form);
+    const corps = {
+      formule: f.get('formule'), type: f.get('type'), date: f.get('date'), tel: f.get('tel'),
+      nom: f.get('nom'), mail: f.get('mail'), msg: f.get('msg'),
+      consentement: f.get('consentement') === 'on'
+    };
+    try {
+      const r = await fetch(SITE.api + '/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(corps)
+      });
+      if (r.ok) return null;
+      const data = await r.json().catch(() => ({}));
+      return data.error || 'La demande n’a pas pu être envoyée. Réessayez plus tard.';
+    } catch (err) {
+      return 'Le service est indisponible pour le moment. Réessayez plus tard ou écrivez-nous directement.';
+    }
   }
 
   // Envoi : la fenêtre devient une lettre, qui se plie en enveloppe, reçoit un tampon et part en haut à droite
@@ -142,11 +201,22 @@
     envoiEnCours = true;
     const form = e.target;
     const dlg = $('#contact-dlg');
+    const statut = $('#contact-status');
+    statut.textContent = 'Envoi en cours…';
+
+    const erreur = await envoyerDemande(form);
+    if (erreur) {
+      statut.textContent = erreur;
+      envoiEnCours = false;
+      return;
+    }
+    statut.textContent = '';
+    const message = 'Votre demande a bien été envoyée. Le trio vous recontacte rapidement.';
 
     if (reduit) {
       form.reset();
       dlg.close();
-      afficherToast();
+      afficherToast(message);
       envoiEnCours = false;
       return;
     }
@@ -180,7 +250,7 @@
     const tampon = document.createElement('div');
     tampon.className = 'stamp';
     tampon.setAttribute('aria-hidden', 'true');
-    tampon.textContent = '\uD834\uDD1E';
+    tampon.textContent = '𝄞';
     tampon.style.left = cx + 'px';
     tampon.style.top = cy + 'px';
     document.body.appendChild(tampon);
@@ -210,7 +280,7 @@
     lettre.remove();
     form.reset();
     envoiEnCours = false;
-    afficherToast();
+    afficherToast(message);
   });
 
   // Navigation par rubriques (adresse en #nom)
@@ -250,5 +320,7 @@
   renderFaq();
   renderVideos();
   renderCatalogue('tous');
+  renderActualites();
+  chargerFormulesApi();
   showView();
 })();

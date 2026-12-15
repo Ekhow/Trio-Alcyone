@@ -1,0 +1,40 @@
+# Déploiement du site public sur le VPS à chaque push sur main.
+# Secrets à créer dans ce dépôt (Settings > Secrets and variables > Actions) :
+#   VPS_HOST, VPS_USER, VPS_SSH_KEY (mêmes valeurs que pour trio-alcyone-api)
+name: Déploiement du site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Préparer la connexion SSH
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
+
+      - name: Copier le site sur le VPS
+        env:
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          rsync -az --delete \
+            --exclude .git --exclude .github --exclude docs --exclude README.md \
+            -e "ssh -i ~/.ssh/id_ed25519" \
+            ./ "$VPS_USER@$VPS_HOST:/var/www/trio-alcyone/"
