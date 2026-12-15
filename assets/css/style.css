@@ -274,6 +274,11 @@ dialog { border-radius: 32px; }
 .chat-fab { border-radius: 999px; }
 .status { border-radius: 999px; }
 
+/* Consentement RGPD dans le formulaire de devis */
+.consent { display: flex; align-items: flex-start; gap: 10px; text-transform: none; letter-spacing: 0; font-size: .85rem; color: var(--text); margin-top: 16px; }
+.consent input { width: auto; margin: 3px 0 0; flex: none; accent-color: var(--gold); }
+.rgpd { color: var(--muted); font-size: .78rem; margin-top: 10px; }
+
 /* Animation d'envoi : tampon et message de démonstration */
 .stamp {
   position: fixed; z-index: 300; width: 110px; height: 110px; margin: -55px 0 0 -55px;
