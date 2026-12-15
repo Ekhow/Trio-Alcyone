@@ -47,7 +47,7 @@ body {
   display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
 }
 .brand { font-family: var(--font-d); font-size: 1.5rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text); text-decoration: none; }
-.brand-logo { height: 52px; width: auto; display: block; }
+.brand-logo { height: 84px; width: auto; display: block; margin: -16px 0; }
 .links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .links a {
   color: var(--muted); text-decoration: none; padding: 8px 12px; position: relative;
