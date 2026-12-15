@@ -75,7 +75,7 @@
         <article class="carte-actu">
           ${a.photo ? `<img class="actu-photo" src="${esc(a.photo)}" alt="" loading="lazy">` : ''}
           <div class="actu-corps">
-            <p class="label">${esc(EVENEMENTS[a.categorie] || 'Actualité')} · ${esc(dateLongue(a.date))}</p>
+            <p class="label">${esc(EVENEMENTS[a.categorie] || 'Actualité')} - ${esc(dateLongue(a.date))}</p>
             <h3>${esc(a.titre)}</h3>
             <p class="actu-texte">${esc(a.texte).replace(/\n/g, '<br>')}</p>
           </div>
