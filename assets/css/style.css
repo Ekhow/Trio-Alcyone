@@ -403,3 +403,9 @@ dialog { border-radius: 32px; }
 .carte-actu h3 { font-size: 1.15rem; line-height: 1.25; margin: 0 0 8px; }
 .actu-texte { font-size: .85rem; color: var(--muted); margin: 0; white-space: pre-line; }
 .vide { color: var(--muted); text-align: center; grid-column: 1 / -1; padding: 30px 0; }
+
+/* Mentions légales */
+.mentions { max-width: 760px; margin: 0 auto; color: var(--muted); line-height: 1.7; font-size: .95rem; }
+.mentions h3 { font-family: var(--font-d); font-weight: 400; font-size: 1.25rem; color: var(--text); margin: 24px 0 6px; }
+.mentions p { margin: 0 0 8px; }
+.site-footer a { color: var(--muted); }
